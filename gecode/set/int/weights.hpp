@@ -66,7 +66,6 @@ namespace Gecode { namespace Set { namespace Int {
                      SharedArray<int>& elements0,
                      SharedArray<int>& weights0,
                      I& i);
-    /// Initialize with elements/weights pairs, threshold \a t and iterator \a i
     void init(int t,
               SharedArray<int>& elements0,
               SharedArray<int>& weights0,
@@ -117,17 +116,7 @@ namespace Gecode { namespace Set { namespace Int {
     next();
   }
 
-  template<class I>
-  forceinline void
-  OverweightValues<I>::init(int t,
-                            SharedArray<int>& elements0,
-                            SharedArray<int>& weights0,
-                            I& i) {
-    threshold = t; iter = i;
-    elements = elements0; weights = weights0;
-    index = 0;
-    next();
-  }
+  
 
   template<class I>
   forceinline bool
