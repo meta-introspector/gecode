@@ -36,6 +36,7 @@
 cmake_minimum_required(VERSION 2.8.8)
 
 project(GECODE)
+set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
 
@@ -396,6 +397,7 @@ foreach (lib support kernel search int set float
       endif ()
     endforeach ()
     add_library(gecode${lib} ${sources} ${${libupper}HDR})
+    set_target_properties(gecode${lib} PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
     target_include_directories(gecode${lib}
       PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_BINARY_DIR})
     list(APPEND GECODE_INSTALL_TARGETS gecode${lib})
